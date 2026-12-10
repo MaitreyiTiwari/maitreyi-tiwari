@@ -10,14 +10,11 @@
     <meta property="og:type" content="website">
     <meta property="og:image" content="https://maitreyitiwari.github.io/maitreyi-tiwari/assets/profile-portrait.jpg">
 
-    <!-- Apply the saved (or system) theme before the page paints, so there is no flash -->
+    <!-- Light by default; dark only if the visitor chose it with the toggle -->
     <script>
         (function () {
             var theme = 'light';
-            try {
-                theme = localStorage.getItem('theme') ||
-                    (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-            } catch (e) {}
+            try { theme = localStorage.getItem('theme') || 'light'; } catch (e) {}
             document.documentElement.setAttribute('data-theme', theme);
         })();
     </script>
@@ -66,6 +63,8 @@
         <section class="hero" id="top">
             <div class="container hero-grid">
                 <div class="hero-text">
+                    <!-- Filled in by script.js with Good morning / afternoon / evening / night -->
+                    <p class="hero-greeting" id="greeting">Hello, I'm</p>
                     <h1>Maitreyi Tiwari</h1>
                     <p class="hero-role">M.Tech student, Computational and Data Science<br>Indian Institute of Science, Bengaluru</p>
 
@@ -78,9 +77,9 @@
                     </div>
 
                     <ul class="hero-links">
-                        <li><a href="https://github.com/MaitreyiTiwari" target="_blank" rel="noopener">GitHub</a></li>
-                        <li><a href="https://linkedin.com/in/maitreyi-tiwari-574900264" target="_blank" rel="noopener">LinkedIn</a></li>
-                        <li><a href="mailto:maitreyitiwari18@gmail.com">maitreyitiwari18@gmail.com</a></li>
+                        <li><a class="ulink" href="https://github.com/MaitreyiTiwari" target="_blank" rel="noopener">GitHub</a></li>
+                        <li><a class="ulink" href="https://linkedin.com/in/maitreyi-tiwari-574900264" target="_blank" rel="noopener">LinkedIn</a></li>
+                        <li><a class="ulink" href="mailto:maitreyitiwari18@gmail.com">maitreyitiwari18@gmail.com</a></li>
                     </ul>
                 </div>
 
@@ -92,11 +91,11 @@
 
         <!-- ============ Experience ============ -->
         <section class="section" id="experience">
-            <div class="container section-grid">
+            <div class="container">
                 <h2 class="section-heading">Experience</h2>
                 <div class="section-body">
 
-                    <article class="entry">
+                    <article class="entry entry-card">
                         <div class="logo-tile logo-tile-wide">
                             <img src="assets/honeywell-logo.png" alt="Honeywell">
                         </div>
@@ -116,13 +115,16 @@
                                 <li>Wrapped the model in an agentic loop: retrieval, candidate generation, SQL validation, error-driven repair, execution voting and value grounding.</li>
                             </ul>
                             <p class="entry-result"><strong>80%</strong> SQL accuracy and <strong>96%</strong> execution success on a 50-question benchmark, served on a single GPU at about 15 seconds end to end.</p>
-                            <p class="entry-tools">Spark, Databricks, Neo4j, GraphRAG, QLoRA, Gemma-2</p>
+                            <ul class="tags">
+                                <li>Spark</li><li>Databricks</li><li>Neo4j</li><li>GraphRAG</li><li>QLoRA</li><li>Gemma-2</li>
+                            </ul>
                         </div>
                     </article>
 
-                    <article class="entry">
-                        <!-- Replace this text tile with <img src="assets/nicsi.png" alt="NICSI"> once you have an uncropped logo file -->
-                        <div class="logo-tile logo-tile-wide logo-tile-text" aria-hidden="true">NICSI</div>
+                    <article class="entry entry-card">
+                        <div class="logo-tile logo-tile-wide">
+                            <img src="assets/nicsi-logo.png" alt="NICSI">
+                        </div>
                         <div class="entry-main">
                             <header class="entry-head">
                                 <div>
@@ -144,19 +146,57 @@
 
         <!-- ============ Research ============ -->
         <section class="section" id="research">
-            <div class="container section-grid">
+            <div class="container">
                 <h2 class="section-heading">Research</h2>
                 <div class="section-body">
                     <article class="research">
-                        <p class="research-status">M.Tech thesis, IISc (in progress)</p>
-                        <h3>Curvature-guided rewiring for over-squashing in hypergraph neural networks</h3>
-                        <p>In deep message-passing networks, information from distant nodes gets compressed through structural bottlenecks and is effectively lost. This is called over-squashing. My thesis asks whether it can be fixed in hypergraph neural networks by changing the hypergraph instead of the model: adding a small budget of shortcut hyperedges, chosen by curvature, with no change to the architecture.</p>
+                        <p class="research-status">M.Tech thesis, IISc (ongoing)</p>
+                        <h3>Over-squashing in hypergraph neural networks</h3>
+                        <p>Deep message-passing networks struggle to carry information between distant nodes, an effect called over-squashing. My thesis studies it in hypergraph neural networks (HGNNs): what controls it, whether existing diagnostics measure it, and when it actually costs accuracy.</p>
+
+                        <figure class="research-figure">
+                            <svg class="fig fig-hyper" viewBox="0 0 760 210" role="img" aria-labelledby="hyperTitle">
+                                <title id="hyperTitle">Diagram: a signal moving from a source vertex to a target vertex through a chain of hyperedges, fading at each one</title>
+                                <!-- hyperedges -->
+                                <ellipse class="hull h1" cx="118" cy="105" rx="80" ry="74"/>
+                                <ellipse class="hull h2" cx="240" cy="105" rx="116" ry="90"/>
+                                <ellipse class="hull h3" cx="372" cy="105" rx="66" ry="72"/>
+                                <ellipse class="hull h4" cx="492" cy="105" rx="104" ry="88"/>
+                                <ellipse class="hull h5" cx="618" cy="105" rx="70" ry="38"/>
+                                <text class="sub" x="96" y="24">|e| = 3</text>
+                                <text class="sub" x="240" y="10" text-anchor="middle">|e| = 6</text>
+                                <text class="sub" x="372" y="26" text-anchor="middle">|e| = 3</text>
+                                <text class="sub" x="492" y="12" text-anchor="middle">|e| = 5</text>
+                                <text class="sub" x="618" y="60" text-anchor="middle">|e| = 2</text>
+                                <!-- vertices: base ring + accent glow whose strength (--o) is the sensitivity -->
+                                <g class="v"><circle class="node" cx="70" cy="105" r="9"/><circle class="glow src" cx="70" cy="105" r="9" style="--o:1"/></g>
+                                <g class="v"><circle class="node" cx="150" cy="58" r="8"/><circle class="glow s1" cx="150" cy="58" r="8" style="--o:.62"/></g>
+                                <g class="v"><circle class="node" cx="150" cy="152" r="8"/><circle class="glow s1" cx="150" cy="152" r="8" style="--o:.62"/></g>
+                                <g class="v"><circle class="node" cx="250" cy="36" r="8"/><circle class="glow s2" cx="250" cy="36" r="8" style="--o:.26"/></g>
+                                <g class="v"><circle class="node" cx="236" cy="105" r="8"/><circle class="glow s2" cx="236" cy="105" r="8" style="--o:.26"/></g>
+                                <g class="v"><circle class="node" cx="250" cy="174" r="8"/><circle class="glow s2" cx="250" cy="174" r="8" style="--o:.26"/></g>
+                                <g class="v"><circle class="node" cx="326" cy="105" r="8"/><circle class="glow s2" cx="326" cy="105" r="8" style="--o:.26"/></g>
+                                <g class="v"><circle class="node" cx="410" cy="60" r="8"/><circle class="glow s3" cx="410" cy="60" r="8" style="--o:.2"/></g>
+                                <g class="v"><circle class="node" cx="410" cy="150" r="8"/><circle class="glow s3" cx="410" cy="150" r="8" style="--o:.2"/></g>
+                                <g class="v"><circle class="node" cx="500" cy="36" r="8"/><circle class="glow s4" cx="500" cy="36" r="8" style="--o:.12"/></g>
+                                <g class="v"><circle class="node" cx="500" cy="174" r="8"/><circle class="glow s4" cx="500" cy="174" r="8" style="--o:.12"/></g>
+                                <g class="v"><circle class="node" cx="566" cy="105" r="8"/><circle class="glow s4" cx="566" cy="105" r="8" style="--o:.12"/></g>
+                                <g class="v"><circle class="node tgt" cx="670" cy="105" r="9"/><circle class="glow s5" cx="670" cy="105" r="9" style="--o:.08"/></g>
+                                <text class="lbl" x="70" y="134" text-anchor="middle">source</text>
+                                <text class="lbl" x="670" y="134" text-anchor="middle">target</text>
+                            </svg>
+                            <figcaption>Illustration: sensitivity between two vertices follows a random walk that pays 1/|e| at every hyperedge it crosses (plus a degree factor), so it fades fastest through large hyperedges.</figcaption>
+                        </figure>
+
                         <ul class="entry-points">
-                            <li>Showed over-squashing in two model families, DeepHGNN and AllSetTransformer, through depth sweeps on CoauthorshipCora. Accuracy drops by up to 8.6 points at depth 4.</li>
-                            <li>Confirmed the effect on synthetic benchmarks with known bottlenecks (YadatiPath and UniformPath).</li>
-                            <li>Proved that, under a fixed budget, adding shortcut hyperedges strictly reduces the upper bound on the Jacobian obstruction, the quantity that drives over-squashing.</li>
+                            <li>Showed that how sensitive one vertex is to another in an HGNN is governed by a random-walk probability with two structural costs: 1/|e| for each hyperedge crossed, and a degree factor. Confirmed this on exact autograd Jacobians of trained models on six benchmark hypergraphs (Spearman ≥ 0.99).</li>
+                            <li>Used this exact ground truth to test existing diagnostics. None of six graph and hypergraph curvatures, including Forman and ORCHID, captures the hyperedge-size cost, and a counterexample family keeps every tested curvature non-negative while sensitivity vanishes.</li>
+                            <li>Proved when low sensitivity actually costs accuracy (signal-share, plurality and long-range bounds). In controlled tasks, trained HGNNs sit on the one-hop bound (within 0.04) and at the plurality vote, where receiver-aware attention reaches 0.90–0.98. Beyond one hop, the bottleneck is training, not information.</li>
+                            <li>On real hypergraphs, derived a per-vertex margin that ranks HGNN errors (AUROC 0.88–0.96) and an exact criterion for when adding a hyperedge helps a vertex. Together they explain why label-blind and curvature-guided rewiring do not improve accuracy.</li>
                         </ul>
-                        <p class="entry-tools">Python, PyTorch, NumPy, SciPy</p>
+                        <ul class="tags">
+                            <li>Python</li><li>PyTorch</li><li>DHG</li><li>NumPy</li><li>SciPy</li>
+                        </ul>
                     </article>
                 </div>
             </div>
@@ -164,63 +204,254 @@
 
         <!-- ============ Projects ============ -->
         <section class="section" id="projects">
-            <div class="container section-grid">
+            <div class="container">
                 <h2 class="section-heading">Projects</h2>
-                <div class="section-body">
+                <div class="section-body section-body-wide">
+
+                    <!--
+                        To add a project's GitHub link or demo, paste the URL into its href="".
+                        Links with an empty href stay hidden.
+                        To swap a diagram for a real picture, replace the <svg>...</svg> inside
+                        <div class="project-media"> with: <img src="assets/projects/your-file.png" alt="Short description">
+                    -->
 
                     <div class="project-list">
-                        <article class="project">
-                            <h3>Offline multi-agent assistant on a fine-tuned small language model</h3>
-                            <p>A multi-agent system that runs entirely on-device, with no cloud APIs. A 1.5B-parameter model fine-tuned with LoRA is the tool-caller. A LangGraph supervisor routes each query to a Repo, Ops or Docs agent over the Model Context Protocol, and vLLM hot-swaps each agent's LoRA adapter on one shared base model. Training data comes from a synthetic pipeline that executes every tool call before keeping it.</p>
-                            <p class="project-result"><strong>100%</strong> schema-valid tool calls, <strong>93%</strong> correct tool selection</p>
-                            <p class="entry-tools">LangGraph, MCP, vLLM, PEFT (LoRA), Hugging Face</p>
+
+                        <!-- 01 -->
+                        <article class="project-card">
+                            <div class="project-media">
+                                <svg class="fig fig-agents" viewBox="0 0 320 240" role="img" aria-labelledby="agentsTitle">
+                                    <title id="agentsTitle">Diagram: a query goes to a supervisor, which routes it to the Repo, Ops or Docs agent, all sharing one base model</title>
+                                    <path class="ln flow" d="M70 108 H102"/>
+                                    <path class="ln flow w1" d="M190 108 C211 108 211 44 232 44"/>
+                                    <path class="ln flow w2" d="M190 108 H232"/>
+                                    <path class="ln flow w3" d="M190 108 C211 108 211 172 232 172"/>
+                                    <rect class="box" x="12" y="92" width="58" height="32" rx="16"/>
+                                    <text class="lbl" x="41" y="112" text-anchor="middle">Query</text>
+                                    <rect class="box hub" x="102" y="84" width="88" height="48" rx="8"/>
+                                    <text class="lbl" x="146" y="106" text-anchor="middle">Supervisor</text>
+                                    <text class="sub" x="146" y="121" text-anchor="middle">LangGraph</text>
+                                    <rect class="box a1" x="232" y="26" width="76" height="36" rx="8"/>
+                                    <text class="lbl" x="270" y="48" text-anchor="middle">Repo</text>
+                                    <rect class="box a2" x="232" y="90" width="76" height="36" rx="8"/>
+                                    <text class="lbl" x="270" y="112" text-anchor="middle">Ops</text>
+                                    <rect class="box a3" x="232" y="154" width="76" height="36" rx="8"/>
+                                    <text class="lbl" x="270" y="176" text-anchor="middle">Docs</text>
+                                    <text class="sub" x="211" y="96" text-anchor="middle">MCP</text>
+                                    <rect class="bar" x="12" y="204" width="296" height="26" rx="6"/>
+                                    <text class="sub" x="160" y="221" text-anchor="middle">One shared 1.5B base model, a LoRA adapter per agent</text>
+                                </svg>
+                            </div>
+                            <div class="project-body">
+                                <div class="project-meta"><span class="project-num">01</span><span class="project-kind">LLM systems</span></div>
+                                <h3>Offline multi-agent assistant on a fine-tuned small language model</h3>
+                                <p>A multi-agent system that runs entirely on-device, with no cloud APIs. A 1.5B-parameter model fine-tuned with LoRA is the tool-caller. A LangGraph supervisor routes each query to a Repo, Ops or Docs agent over the Model Context Protocol, and vLLM hot-swaps each agent's LoRA adapter on one shared base model. Training data comes from a synthetic pipeline that executes every tool call before keeping it.</p>
+                                <p class="project-result"><strong>100%</strong> schema-valid tool calls, <strong>93%</strong> correct tool selection</p>
+                                <ul class="tags"><li>LangGraph</li><li>MCP</li><li>vLLM</li><li>PEFT (LoRA)</li><li>Hugging Face</li></ul>
+                                <div class="project-links">
+                                    <a class="link-pill" href="" target="_blank" rel="noopener">GitHub</a>
+                                </div>
+                            </div>
                         </article>
 
-                        <article class="project">
-                            <h3>Fine-tuning and aligning an LLM for math reasoning</h3>
-                            <p>Took a compact GPT-2 model through a full post-training pipeline on GSM8K-style problems. Supervised fine-tuning with response-only loss masking, then Direct Preference Optimization on chosen/rejected reasoning pairs against a frozen reference model, then Group Relative Policy Optimization with group-normalised rewards, clipped updates and a KL penalty. Each stage was compared on Pass@1 and Pass@K.</p>
-                            <p class="entry-tools">PyTorch, Transformers, SFT, DPO, GRPO</p>
+                        <!-- 02 -->
+                        <article class="project-card">
+                            <div class="project-media">
+                                <svg class="fig fig-align" viewBox="0 0 320 240" role="img" aria-labelledby="alignTitle">
+                                    <title id="alignTitle">Diagram: three training stages in order, supervised fine-tuning, DPO and GRPO</title>
+                                    <rect class="box st1" x="16" y="14" width="288" height="58" rx="8"/>
+                                    <text class="lbl" x="32" y="38">SFT</text>
+                                    <text class="sub" x="32" y="56">worked solutions</text>
+                                    <rect class="gl" x="206" y="28" width="36" height="6" rx="3"/>
+                                    <rect class="gl gl-acc" x="206" y="40" width="84" height="6" rx="3"/>
+                                    <rect class="gl gl-acc" x="206" y="52" width="60" height="6" rx="3"/>
+
+                                    <path class="ln arrow" d="M44 74 V88 M39 83 L44 89 L49 83"/>
+
+                                    <rect class="box st2" x="16" y="91" width="288" height="58" rx="8"/>
+                                    <text class="lbl" x="32" y="115">DPO</text>
+                                    <text class="sub" x="32" y="133">chosen vs rejected</text>
+                                    <rect class="gl gl-acc" x="206" y="104" width="62" height="8" rx="4"/>
+                                    <path class="tick" d="M276 108 l4 4 l8 -9"/>
+                                    <rect class="gl" x="206" y="124" width="62" height="8" rx="4"/>
+                                    <path class="cross" d="M277 123 l9 9 M286 123 l-9 9"/>
+
+                                    <path class="ln arrow" d="M44 151 V165 M39 160 L44 166 L49 160"/>
+
+                                    <rect class="box st3" x="16" y="168" width="288" height="58" rx="8"/>
+                                    <text class="lbl" x="32" y="192">GRPO</text>
+                                    <text class="sub" x="32" y="210">group-relative rewards</text>
+                                    <rect class="gl gl-acc" x="212" y="186" width="12" height="30" rx="2"/>
+                                    <rect class="gl" x="230" y="200" width="12" height="16" rx="2"/>
+                                    <rect class="gl gl-acc" x="248" y="180" width="12" height="36" rx="2"/>
+                                    <rect class="gl" x="266" y="204" width="12" height="12" rx="2"/>
+                                    <path class="mean" d="M206 197 H286"/>
+                                </svg>
+                            </div>
+                            <div class="project-body">
+                                <div class="project-meta"><span class="project-num">02</span><span class="project-kind">LLM post-training</span></div>
+                                <h3>Fine-tuning and aligning an LLM for math reasoning</h3>
+                                <p>Took a compact GPT-2 model through a full post-training pipeline on GSM8K-style problems. Supervised fine-tuning with response-only loss masking, then Direct Preference Optimization on chosen/rejected reasoning pairs against a frozen reference model, then Group Relative Policy Optimization with group-normalised rewards, clipped updates and a KL penalty. Each stage was compared on Pass@1 and Pass@K.</p>
+                                <ul class="tags"><li>PyTorch</li><li>Transformers</li><li>SFT</li><li>DPO</li><li>GRPO</li></ul>
+                                <div class="project-links">
+                                    <a class="link-pill" href="" target="_blank" rel="noopener">GitHub</a>
+                                </div>
+                            </div>
                         </article>
 
-                        <article class="project">
-                            <h3>Head-gesture recognition on a microcontroller</h3>
-                            <p>A wearable communication aid for people with severe motor impairments that works without the cloud. Two Arduino Nicla Vision boards (12 IMU axes) stream at 50 Hz over UDP. 148 statistical, spectral and symmetry features from 1-second windows feed an INT8-quantised MLP and a decision tree running on an STM32, which turn six head gestures into text on an OLED display and buzzer alerts.</p>
-                            <p class="project-result"><strong>100%</strong> test accuracy, <strong>15–40 ms</strong> inference on the device</p>
-                            <p class="entry-tools">TensorFlow Lite, Keras, m2cgen, Arduino, MicroPython, STM32</p>
+                        <!-- 03 -->
+                        <article class="project-card">
+                            <div class="project-media">
+                                <svg class="fig fig-gesture" viewBox="0 0 320 240" role="img" aria-labelledby="gestureTitle">
+                                    <title id="gestureTitle">Diagram: a head with two motion sensors tilting left and right, the sensor signals, and the gesture shown on an OLED screen</title>
+                                    <defs>
+                                        <clipPath id="waveClipL"><rect x="150" y="40" width="154" height="44" rx="6"/></clipPath>
+                                        <clipPath id="waveClipR"><rect x="150" y="104" width="154" height="44" rx="6"/></clipPath>
+                                    </defs>
+                                    <path class="ln" d="M30 214 Q78 170 126 214"/>
+                                    <g class="head">
+                                        <rect class="box" x="70" y="142" width="16" height="22" rx="4"/>
+                                        <circle class="box" cx="78" cy="112" r="32"/>
+                                        <circle class="eye" cx="67" cy="108" r="2.6"/>
+                                        <circle class="eye" cx="89" cy="108" r="2.6"/>
+                                        <path class="ln" d="M70 124 Q78 129 86 124"/>
+                                        <rect class="imu" x="41" y="100" width="9" height="14" rx="2"/>
+                                        <rect class="imu" x="106" y="100" width="9" height="14" rx="2"/>
+                                    </g>
+                                    <text class="sub" x="78" y="232" text-anchor="middle">two IMU boards</text>
+
+                                    <rect class="screen-bg" x="150" y="40" width="154" height="44" rx="6"/>
+                                    <rect class="screen-bg" x="150" y="104" width="154" height="44" rx="6"/>
+                                    <text class="sub" x="150" y="33">IMU left</text>
+                                    <text class="sub" x="150" y="97">IMU right</text>
+                                    <g clip-path="url(#waveClipL)">
+                                        <path class="wave w-l" d="M150 62 q10 -14 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0"/>
+                                    </g>
+                                    <g clip-path="url(#waveClipR)">
+                                        <path class="wave w-r" d="M150 126 q10 8 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0"/>
+                                    </g>
+
+                                    <rect class="oled" x="150" y="168" width="154" height="48" rx="6"/>
+                                    <text class="oled-txt t-neutral" x="227" y="198" text-anchor="middle">Neutral</text>
+                                    <text class="oled-txt t-left" x="227" y="198" text-anchor="middle">Tilt left</text>
+                                    <text class="oled-txt t-right" x="227" y="198" text-anchor="middle">Tilt right</text>
+                                    <text class="sub" x="150" y="232">on the STM32 + OLED</text>
+                                </svg>
+                            </div>
+                            <div class="project-body">
+                                <div class="project-meta"><span class="project-num">03</span><span class="project-kind">Edge ML</span></div>
+                                <h3>Head-gesture recognition on a microcontroller</h3>
+                                <p>A wearable communication aid for people with severe motor impairments that works without the cloud. Two Arduino Nicla Vision boards (12 IMU axes) stream at 50 Hz over UDP. 148 statistical, spectral and symmetry features from 1-second windows feed an INT8-quantised MLP and a decision tree running on an STM32, which turn six head gestures into text on an OLED display and buzzer alerts.</p>
+                                <p class="project-result"><strong>100%</strong> test accuracy, <strong>15–40 ms</strong> inference on the device</p>
+                                <ul class="tags"><li>TensorFlow Lite</li><li>Keras</li><li>m2cgen</li><li>Arduino</li><li>MicroPython</li><li>STM32</li></ul>
+                                <div class="project-links">
+                                    <a class="link-pill" href="" target="_blank" rel="noopener">GitHub</a>
+                                </div>
+                            </div>
                         </article>
 
-                        <article class="project">
-                            <h3>Multi-label image classification and semantic segmentation</h3>
-                            <p>A 20-class multi-label classifier on an ImageNet-pretrained ResNet101, trained with focal loss, MixUp and per-class threshold tuning. For segmentation, a custom DeepLabV3+ (ResNet50 encoder, ASPP) trained with cross-entropy plus Tversky loss to handle foreground–background imbalance, with multi-scale and flip test-time augmentation. Results were checked with Wilcoxon signed-rank tests and bootstrap confidence intervals.</p>
-                            <p class="project-result"><strong>63.97%</strong> test mIoU (95% CI 61.6–66.4%), a significant improvement over the ResNet50 baseline</p>
-                            <p class="entry-tools">PyTorch, ResNet, DeepLabV3+, OpenCV</p>
+                        <!-- 04 -->
+                        <article class="project-card">
+                            <div class="project-media">
+                                <svg class="fig fig-seg" viewBox="0 0 320 240" role="img" aria-labelledby="segTitle">
+                                    <title id="segTitle">Diagram: a grid of image pixels being labelled one column at a time as object or background</title>
+                                    <g class="grid"><rect class="px bg s1" x="16" y="12" width="16" height="16" rx="2" style="animation-delay:0.00s"/><rect class="px bg s2" x="34" y="12" width="16" height="16" rx="2" style="animation-delay:0.09s"/><rect class="px bg s3" x="52" y="12" width="16" height="16" rx="2" style="animation-delay:0.18s"/><rect class="px bg s1" x="70" y="12" width="16" height="16" rx="2" style="animation-delay:0.27s"/><rect class="px bg s2" x="88" y="12" width="16" height="16" rx="2" style="animation-delay:0.36s"/><rect class="px bg s3" x="106" y="12" width="16" height="16" rx="2" style="animation-delay:0.45s"/><rect class="px bg s1" x="124" y="12" width="16" height="16" rx="2" style="animation-delay:0.54s"/><rect class="px bg s2" x="142" y="12" width="16" height="16" rx="2" style="animation-delay:0.63s"/><rect class="px bg s3" x="160" y="12" width="16" height="16" rx="2" style="animation-delay:0.72s"/><rect class="px bg s1" x="178" y="12" width="16" height="16" rx="2" style="animation-delay:0.81s"/><rect class="px bg s2" x="196" y="12" width="16" height="16" rx="2" style="animation-delay:0.90s"/><rect class="px bg s3" x="214" y="12" width="16" height="16" rx="2" style="animation-delay:0.99s"/><rect class="px bg s1" x="232" y="12" width="16" height="16" rx="2" style="animation-delay:1.08s"/><rect class="px bg s2" x="250" y="12" width="16" height="16" rx="2" style="animation-delay:1.17s"/><rect class="px bg s3" x="268" y="12" width="16" height="16" rx="2" style="animation-delay:1.26s"/><rect class="px bg s1" x="286" y="12" width="16" height="16" rx="2" style="animation-delay:1.35s"/><rect class="px bg s2" x="16" y="30" width="16" height="16" rx="2" style="animation-delay:0.00s"/><rect class="px bg s1" x="34" y="30" width="16" height="16" rx="2" style="animation-delay:0.09s"/><rect class="px bg s3" x="52" y="30" width="16" height="16" rx="2" style="animation-delay:0.18s"/><rect class="px bg s2" x="70" y="30" width="16" height="16" rx="2" style="animation-delay:0.27s"/><rect class="px bg s1" x="88" y="30" width="16" height="16" rx="2" style="animation-delay:0.36s"/><rect class="px bg s1" x="106" y="30" width="16" height="16" rx="2" style="animation-delay:0.45s"/><rect class="px bg s3" x="124" y="30" width="16" height="16" rx="2" style="animation-delay:0.54s"/><rect class="px bg s2" x="142" y="30" width="16" height="16" rx="2" style="animation-delay:0.63s"/><rect class="px bg s1" x="160" y="30" width="16" height="16" rx="2" style="animation-delay:0.72s"/><rect class="px bg s3" x="178" y="30" width="16" height="16" rx="2" style="animation-delay:0.81s"/><rect class="px bg s3" x="196" y="30" width="16" height="16" rx="2" style="animation-delay:0.90s"/><rect class="px bg s2" x="214" y="30" width="16" height="16" rx="2" style="animation-delay:0.99s"/><rect class="px ob s1" x="232" y="30" width="16" height="16" rx="2" style="animation-delay:1.08s"/><rect class="px bg s3" x="250" y="30" width="16" height="16" rx="2" style="animation-delay:1.17s"/><rect class="px bg s2" x="268" y="30" width="16" height="16" rx="2" style="animation-delay:1.26s"/><rect class="px bg s2" x="286" y="30" width="16" height="16" rx="2" style="animation-delay:1.35s"/><rect class="px bg s3" x="16" y="48" width="16" height="16" rx="2" style="animation-delay:0.00s"/><rect class="px bg s3" x="34" y="48" width="16" height="16" rx="2" style="animation-delay:0.09s"/><rect class="px bg s3" x="52" y="48" width="16" height="16" rx="2" style="animation-delay:0.18s"/><rect class="px bg s1" x="70" y="48" width="16" height="16" rx="2" style="animation-delay:0.27s"/><rect class="px bg s1" x="88" y="48" width="16" height="16" rx="2" style="animation-delay:0.36s"/><rect class="px bg s2" x="106" y="48" width="16" height="16" rx="2" style="animation-delay:0.45s"/><rect class="px bg s2" x="124" y="48" width="16" height="16" rx="2" style="animation-delay:0.54s"/><rect class="px bg s2" x="142" y="48" width="16" height="16" rx="2" style="animation-delay:0.63s"/><rect class="px bg s3" x="160" y="48" width="16" height="16" rx="2" style="animation-delay:0.72s"/><rect class="px bg s3" x="178" y="48" width="16" height="16" rx="2" style="animation-delay:0.81s"/><rect class="px bg s1" x="196" y="48" width="16" height="16" rx="2" style="animation-delay:0.90s"/><rect class="px ob s1" x="214" y="48" width="16" height="16" rx="2" style="animation-delay:0.99s"/><rect class="px ob s1" x="232" y="48" width="16" height="16" rx="2" style="animation-delay:1.08s"/><rect class="px ob s2" x="250" y="48" width="16" height="16" rx="2" style="animation-delay:1.17s"/><rect class="px ob s2" x="268" y="48" width="16" height="16" rx="2" style="animation-delay:1.26s"/><rect class="px bg s3" x="286" y="48" width="16" height="16" rx="2" style="animation-delay:1.35s"/><rect class="px bg s1" x="16" y="66" width="16" height="16" rx="2" style="animation-delay:0.00s"/><rect class="px bg s2" x="34" y="66" width="16" height="16" rx="2" style="animation-delay:0.09s"/><rect class="px bg s1" x="52" y="66" width="16" height="16" rx="2" style="animation-delay:0.18s"/><rect class="px ob s2" x="70" y="66" width="16" height="16" rx="2" style="animation-delay:0.27s"/><rect class="px ob s1" x="88" y="66" width="16" height="16" rx="2" style="animation-delay:0.36s"/><rect class="px ob s3" x="106" y="66" width="16" height="16" rx="2" style="animation-delay:0.45s"/><rect class="px ob s1" x="124" y="66" width="16" height="16" rx="2" style="animation-delay:0.54s"/><rect class="px ob s3" x="142" y="66" width="16" height="16" rx="2" style="animation-delay:0.63s"/><rect class="px ob s1" x="160" y="66" width="16" height="16" rx="2" style="animation-delay:0.72s"/><rect class="px ob s3" x="178" y="66" width="16" height="16" rx="2" style="animation-delay:0.81s"/><rect class="px ob s2" x="196" y="66" width="16" height="16" rx="2" style="animation-delay:0.90s"/><rect class="px ob s3" x="214" y="66" width="16" height="16" rx="2" style="animation-delay:0.99s"/><rect class="px ob s2" x="232" y="66" width="16" height="16" rx="2" style="animation-delay:1.08s"/><rect class="px ob s3" x="250" y="66" width="16" height="16" rx="2" style="animation-delay:1.17s"/><rect class="px ob s2" x="268" y="66" width="16" height="16" rx="2" style="animation-delay:1.26s"/><rect class="px bg s1" x="286" y="66" width="16" height="16" rx="2" style="animation-delay:1.35s"/><rect class="px bg s2" x="16" y="84" width="16" height="16" rx="2" style="animation-delay:0.00s"/><rect class="px bg s1" x="34" y="84" width="16" height="16" rx="2" style="animation-delay:0.09s"/><rect class="px ob s1" x="52" y="84" width="16" height="16" rx="2" style="animation-delay:0.18s"/><rect class="px ob s1" x="70" y="84" width="16" height="16" rx="2" style="animation-delay:0.27s"/><rect class="px ob s1" x="88" y="84" width="16" height="16" rx="2" style="animation-delay:0.36s"/><rect class="px ob s1" x="106" y="84" width="16" height="16" rx="2" style="animation-delay:0.45s"/><rect class="px ob s3" x="124" y="84" width="16" height="16" rx="2" style="animation-delay:0.54s"/><rect class="px ob s3" x="142" y="84" width="16" height="16" rx="2" style="animation-delay:0.63s"/><rect class="px ob s3" x="160" y="84" width="16" height="16" rx="2" style="animation-delay:0.72s"/><rect class="px ob s3" x="178" y="84" width="16" height="16" rx="2" style="animation-delay:0.81s"/><rect class="px ob s3" x="196" y="84" width="16" height="16" rx="2" style="animation-delay:0.90s"/><rect class="px ob s2" x="214" y="84" width="16" height="16" rx="2" style="animation-delay:0.99s"/><rect class="px ob s2" x="232" y="84" width="16" height="16" rx="2" style="animation-delay:1.08s"/><rect class="px ob s2" x="250" y="84" width="16" height="16" rx="2" style="animation-delay:1.17s"/><rect class="px ob s2" x="268" y="84" width="16" height="16" rx="2" style="animation-delay:1.26s"/><rect class="px bg s2" x="286" y="84" width="16" height="16" rx="2" style="animation-delay:1.35s"/><rect class="px bg s3" x="16" y="102" width="16" height="16" rx="2" style="animation-delay:0.00s"/><rect class="px bg s1" x="34" y="102" width="16" height="16" rx="2" style="animation-delay:0.09s"/><rect class="px ob s2" x="52" y="102" width="16" height="16" rx="2" style="animation-delay:0.18s"/><rect class="px ob s3" x="70" y="102" width="16" height="16" rx="2" style="animation-delay:0.27s"/><rect class="px ob s1" x="88" y="102" width="16" height="16" rx="2" style="animation-delay:0.36s"/><rect class="px ob s2" x="106" y="102" width="16" height="16" rx="2" style="animation-delay:0.45s"/><rect class="px ob s3" x="124" y="102" width="16" height="16" rx="2" style="animation-delay:0.54s"/><rect class="px ob s1" x="142" y="102" width="16" height="16" rx="2" style="animation-delay:0.63s"/><rect class="px ob s2" x="160" y="102" width="16" height="16" rx="2" style="animation-delay:0.72s"/><rect class="px ob s3" x="178" y="102" width="16" height="16" rx="2" style="animation-delay:0.81s"/><rect class="px ob s1" x="196" y="102" width="16" height="16" rx="2" style="animation-delay:0.90s"/><rect class="px bg s2" x="214" y="102" width="16" height="16" rx="2" style="animation-delay:0.99s"/><rect class="px bg s3" x="232" y="102" width="16" height="16" rx="2" style="animation-delay:1.08s"/><rect class="px bg s1" x="250" y="102" width="16" height="16" rx="2" style="animation-delay:1.17s"/><rect class="px bg s2" x="268" y="102" width="16" height="16" rx="2" style="animation-delay:1.26s"/><rect class="px bg s3" x="286" y="102" width="16" height="16" rx="2" style="animation-delay:1.35s"/><rect class="px bg s1" x="16" y="120" width="16" height="16" rx="2" style="animation-delay:0.00s"/><rect class="px bg s3" x="34" y="120" width="16" height="16" rx="2" style="animation-delay:0.09s"/><rect class="px ob s2" x="52" y="120" width="16" height="16" rx="2" style="animation-delay:0.18s"/><rect class="px ob s1" x="70" y="120" width="16" height="16" rx="2" style="animation-delay:0.27s"/><rect class="px ob s3" x="88" y="120" width="16" height="16" rx="2" style="animation-delay:0.36s"/><rect class="px ob s3" x="106" y="120" width="16" height="16" rx="2" style="animation-delay:0.45s"/><rect class="px ob s2" x="124" y="120" width="16" height="16" rx="2" style="animation-delay:0.54s"/><rect class="px ob s1" x="142" y="120" width="16" height="16" rx="2" style="animation-delay:0.63s"/><rect class="px ob s3" x="160" y="120" width="16" height="16" rx="2" style="animation-delay:0.72s"/><rect class="px ob s2" x="178" y="120" width="16" height="16" rx="2" style="animation-delay:0.81s"/><rect class="px ob s2" x="196" y="120" width="16" height="16" rx="2" style="animation-delay:0.90s"/><rect class="px bg s1" x="214" y="120" width="16" height="16" rx="2" style="animation-delay:0.99s"/><rect class="px bg s3" x="232" y="120" width="16" height="16" rx="2" style="animation-delay:1.08s"/><rect class="px bg s2" x="250" y="120" width="16" height="16" rx="2" style="animation-delay:1.17s"/><rect class="px bg s1" x="268" y="120" width="16" height="16" rx="2" style="animation-delay:1.26s"/><rect class="px bg s1" x="286" y="120" width="16" height="16" rx="2" style="animation-delay:1.35s"/><rect class="px bg s2" x="16" y="138" width="16" height="16" rx="2" style="animation-delay:0.00s"/><rect class="px bg s2" x="34" y="138" width="16" height="16" rx="2" style="animation-delay:0.09s"/><rect class="px ob s2" x="52" y="138" width="16" height="16" rx="2" style="animation-delay:0.18s"/><rect class="px ob s3" x="70" y="138" width="16" height="16" rx="2" style="animation-delay:0.27s"/><rect class="px ob s3" x="88" y="138" width="16" height="16" rx="2" style="animation-delay:0.36s"/><rect class="px ob s1" x="106" y="138" width="16" height="16" rx="2" style="animation-delay:0.45s"/><rect class="px ob s1" x="124" y="138" width="16" height="16" rx="2" style="animation-delay:0.54s"/><rect class="px ob s1" x="142" y="138" width="16" height="16" rx="2" style="animation-delay:0.63s"/><rect class="px ob s2" x="160" y="138" width="16" height="16" rx="2" style="animation-delay:0.72s"/><rect class="px ob s2" x="178" y="138" width="16" height="16" rx="2" style="animation-delay:0.81s"/><rect class="px ob s3" x="196" y="138" width="16" height="16" rx="2" style="animation-delay:0.90s"/><rect class="px bg s3" x="214" y="138" width="16" height="16" rx="2" style="animation-delay:0.99s"/><rect class="px bg s3" x="232" y="138" width="16" height="16" rx="2" style="animation-delay:1.08s"/><rect class="px bg s1" x="250" y="138" width="16" height="16" rx="2" style="animation-delay:1.17s"/><rect class="px bg s1" x="268" y="138" width="16" height="16" rx="2" style="animation-delay:1.26s"/><rect class="px bg s2" x="286" y="138" width="16" height="16" rx="2" style="animation-delay:1.35s"/><rect class="px bg s3" x="16" y="156" width="16" height="16" rx="2" style="animation-delay:0.00s"/><rect class="px bg s1" x="34" y="156" width="16" height="16" rx="2" style="animation-delay:0.09s"/><rect class="px bg s3" x="52" y="156" width="16" height="16" rx="2" style="animation-delay:0.18s"/><rect class="px ob s1" x="70" y="156" width="16" height="16" rx="2" style="animation-delay:0.27s"/><rect class="px ob s3" x="88" y="156" width="16" height="16" rx="2" style="animation-delay:0.36s"/><rect class="px ob s2" x="106" y="156" width="16" height="16" rx="2" style="animation-delay:0.45s"/><rect class="px ob s3" x="124" y="156" width="16" height="16" rx="2" style="animation-delay:0.54s"/><rect class="px ob s2" x="142" y="156" width="16" height="16" rx="2" style="animation-delay:0.63s"/><rect class="px ob s3" x="160" y="156" width="16" height="16" rx="2" style="animation-delay:0.72s"/><rect class="px ob s2" x="178" y="156" width="16" height="16" rx="2" style="animation-delay:0.81s"/><rect class="px bg s1" x="196" y="156" width="16" height="16" rx="2" style="animation-delay:0.90s"/><rect class="px bg s2" x="214" y="156" width="16" height="16" rx="2" style="animation-delay:0.99s"/><rect class="px bg s1" x="232" y="156" width="16" height="16" rx="2" style="animation-delay:1.08s"/><rect class="px bg s2" x="250" y="156" width="16" height="16" rx="2" style="animation-delay:1.17s"/><rect class="px bg s1" x="268" y="156" width="16" height="16" rx="2" style="animation-delay:1.26s"/><rect class="px bg s3" x="286" y="156" width="16" height="16" rx="2" style="animation-delay:1.35s"/><rect class="px bg s1" x="16" y="174" width="16" height="16" rx="2" style="animation-delay:0.00s"/><rect class="px bg s3" x="34" y="174" width="16" height="16" rx="2" style="animation-delay:0.09s"/><rect class="px bg s3" x="52" y="174" width="16" height="16" rx="2" style="animation-delay:0.18s"/><rect class="px bg s3" x="70" y="174" width="16" height="16" rx="2" style="animation-delay:0.27s"/><rect class="px bg s3" x="88" y="174" width="16" height="16" rx="2" style="animation-delay:0.36s"/><rect class="px ob s3" x="106" y="174" width="16" height="16" rx="2" style="animation-delay:0.45s"/><rect class="px ob s2" x="124" y="174" width="16" height="16" rx="2" style="animation-delay:0.54s"/><rect class="px ob s2" x="142" y="174" width="16" height="16" rx="2" style="animation-delay:0.63s"/><rect class="px bg s2" x="160" y="174" width="16" height="16" rx="2" style="animation-delay:0.72s"/><rect class="px bg s2" x="178" y="174" width="16" height="16" rx="2" style="animation-delay:0.81s"/><rect class="px bg s2" x="196" y="174" width="16" height="16" rx="2" style="animation-delay:0.90s"/><rect class="px bg s1" x="214" y="174" width="16" height="16" rx="2" style="animation-delay:0.99s"/><rect class="px bg s1" x="232" y="174" width="16" height="16" rx="2" style="animation-delay:1.08s"/><rect class="px bg s1" x="250" y="174" width="16" height="16" rx="2" style="animation-delay:1.17s"/><rect class="px bg s1" x="268" y="174" width="16" height="16" rx="2" style="animation-delay:1.26s"/><rect class="px bg s1" x="286" y="174" width="16" height="16" rx="2" style="animation-delay:1.35s"/><rect class="px bg s2" x="16" y="192" width="16" height="16" rx="2" style="animation-delay:0.00s"/><rect class="px bg s3" x="34" y="192" width="16" height="16" rx="2" style="animation-delay:0.09s"/><rect class="px bg s1" x="52" y="192" width="16" height="16" rx="2" style="animation-delay:0.18s"/><rect class="px bg s2" x="70" y="192" width="16" height="16" rx="2" style="animation-delay:0.27s"/><rect class="px bg s3" x="88" y="192" width="16" height="16" rx="2" style="animation-delay:0.36s"/><rect class="px bg s1" x="106" y="192" width="16" height="16" rx="2" style="animation-delay:0.45s"/><rect class="px bg s2" x="124" y="192" width="16" height="16" rx="2" style="animation-delay:0.54s"/><rect class="px bg s3" x="142" y="192" width="16" height="16" rx="2" style="animation-delay:0.63s"/><rect class="px bg s1" x="160" y="192" width="16" height="16" rx="2" style="animation-delay:0.72s"/><rect class="px bg s2" x="178" y="192" width="16" height="16" rx="2" style="animation-delay:0.81s"/><rect class="px bg s3" x="196" y="192" width="16" height="16" rx="2" style="animation-delay:0.90s"/><rect class="px bg s1" x="214" y="192" width="16" height="16" rx="2" style="animation-delay:0.99s"/><rect class="px bg s2" x="232" y="192" width="16" height="16" rx="2" style="animation-delay:1.08s"/><rect class="px bg s3" x="250" y="192" width="16" height="16" rx="2" style="animation-delay:1.17s"/><rect class="px bg s1" x="268" y="192" width="16" height="16" rx="2" style="animation-delay:1.26s"/><rect class="px bg s2" x="286" y="192" width="16" height="16" rx="2" style="animation-delay:1.35s"/></g>
+                                    <rect class="scan" x="14" y="10" width="3" height="200" rx="1.5"/>
+                                    <rect class="px-legend ob" x="16" y="222" width="10" height="10" rx="2"/>
+                                    <text class="sub" x="31" y="231">object</text>
+                                    <rect class="px-legend bg" x="80" y="222" width="10" height="10" rx="2"/>
+                                    <text class="sub" x="95" y="231">background</text>
+                                    <text class="sub" x="304" y="231" text-anchor="end">per-pixel labels</text>
+                                </svg>
+                            </div>
+                            <div class="project-body">
+                                <div class="project-meta"><span class="project-num">04</span><span class="project-kind">Computer vision</span></div>
+                                <h3>Multi-label image classification and semantic segmentation</h3>
+                                <p>A 20-class multi-label classifier on an ImageNet-pretrained ResNet101, trained with focal loss, MixUp and per-class threshold tuning. For segmentation, a custom DeepLabV3+ (ResNet50 encoder, ASPP) trained with cross-entropy plus Tversky loss to handle foreground–background imbalance, with multi-scale and flip test-time augmentation. Results were checked with Wilcoxon signed-rank tests and bootstrap confidence intervals.</p>
+                                <p class="project-result"><strong>63.97%</strong> test mIoU (95% CI 61.6–66.4%), a significant improvement over the ResNet50 baseline</p>
+                                <ul class="tags"><li>PyTorch</li><li>ResNet</li><li>DeepLabV3+</li><li>OpenCV</li></ul>
+                                <div class="project-links">
+                                    <a class="link-pill" href="" target="_blank" rel="noopener">GitHub</a>
+                                </div>
+                            </div>
+                        </article>
+
+                    </div>
+
+                    <h3 class="subheading">More projects</h3>
+                    <div class="mini-grid">
+                        <article class="mini-card">
+                            <span class="project-num">05</span>
+                            <h4>Stock price forecasting app</h4>
+                            <p>Streamlit app with LSTM models on live yfinance data and moving-average features, forecasting up to 52 weeks ahead and plotting actual against predicted prices.</p>
+                            <ul class="tags"><li>TensorFlow</li><li>LSTM</li><li>Streamlit</li></ul>
+                            <div class="project-links">
+                                <a class="link-pill" href="" target="_blank" rel="noopener">Live demo</a>
+                                <a class="link-pill" href="" target="_blank" rel="noopener">GitHub</a>
+                            </div>
+                        </article>
+                        <article class="mini-card">
+                            <span class="project-num">06</span>
+                            <h4>Speech emotion recognition</h4>
+                            <p>LSTM on MFCC features from 3-second clips, classifying seven emotions in the TESS dataset (5,600 recordings).</p>
+                            <ul class="tags"><li>Keras</li><li>TensorFlow</li><li>scikit-learn</li></ul>
+                            <div class="project-links">
+                                <a class="link-pill" href="" target="_blank" rel="noopener">GitHub</a>
+                            </div>
+                        </article>
+                        <article class="mini-card">
+                            <span class="project-num">07</span>
+                            <h4>Credit card fraud detection</h4>
+                            <p>Logistic regression, decision tree and random forest compared on data with a 0.17% fraud rate, balanced with SMOTE and judged on precision, recall, F1 and ROC-AUC.</p>
+                            <ul class="tags"><li>scikit-learn</li><li>SMOTE</li></ul>
+                            <div class="project-links">
+                                <a class="link-pill" href="" target="_blank" rel="noopener">GitHub</a>
+                            </div>
+                        </article>
+                        <article class="mini-card">
+                            <span class="project-num">08</span>
+                            <h4>Tweet sentiment classifier</h4>
+                            <p>TF-IDF and logistic regression on 1.6 million tweets from Sentiment140, with 78–79% accuracy on both training and test sets.</p>
+                            <ul class="tags"><li>NLTK</li><li>scikit-learn</li></ul>
+                            <div class="project-links">
+                                <a class="link-pill" href="" target="_blank" rel="noopener">GitHub</a>
+                            </div>
+                        </article>
+                        <article class="mini-card">
+                            <span class="project-num">09</span>
+                            <h4>Movie recommender</h4>
+                            <p>Content-based recommendations over 5,000+ TMDB films, matching on genres, keywords, cast, crew and plot with CountVectorizer and cosine similarity.</p>
+                            <ul class="tags"><li>scikit-learn</li><li>NLP</li></ul>
+                            <div class="project-links">
+                                <a class="link-pill" href="" target="_blank" rel="noopener">GitHub</a>
+                            </div>
+                        </article>
+                        <article class="mini-card">
+                            <span class="project-num">10</span>
+                            <h4>Blood group detection from fingerprints</h4>
+                            <p>CNN on fingerprint images cleaned with OpenCV (noise reduction, contrast enhancement), exploring a non-invasive alternative to blood tests.</p>
+                            <ul class="tags"><li>TensorFlow</li><li>OpenCV</li></ul>
+                            <div class="project-links">
+                                <a class="link-pill" href="" target="_blank" rel="noopener">GitHub</a>
+                            </div>
                         </article>
                     </div>
 
-                    <h3 class="subheading">Earlier projects</h3>
-                    <ul class="mini-list">
-                        <li><strong>Speech emotion recognition.</strong> LSTM on MFCC features classifying seven emotions in the TESS dataset (5,600 clips). Keras, TensorFlow.</li>
-                        <li><strong>Stock price forecasting app.</strong> Streamlit app with LSTM models and live yfinance data, forecasting up to 52 weeks ahead.</li>
-                        <li><strong>Credit card fraud detection.</strong> Logistic regression, decision tree and random forest on data with a 0.17% fraud rate, balanced with SMOTE.</li>
-                        <li><strong>Tweet sentiment classifier.</strong> TF-IDF and logistic regression on 1.6 million tweets from Sentiment140, 78–79% accuracy.</li>
-                        <li><strong>Movie recommender.</strong> Content-based recommendations over 5,000+ TMDB films using CountVectorizer and cosine similarity.</li>
-                        <li><strong>Blood group detection from fingerprints.</strong> CNN on preprocessed fingerprint images, exploring a non-invasive alternative to blood tests.</li>
-                    </ul>
-
-                    <p class="more-link">Code for these is on <a href="https://github.com/MaitreyiTiwari" target="_blank" rel="noopener">GitHub</a>.</p>
+                    <p class="more-link">More of my code is on <a class="ulink" href="https://github.com/MaitreyiTiwari" target="_blank" rel="noopener">GitHub</a>.</p>
                 </div>
             </div>
         </section>
 
         <!-- ============ Skills ============ -->
         <section class="section" id="skills">
-            <div class="container section-grid">
+            <div class="container">
                 <h2 class="section-heading">Skills</h2>
                 <div class="section-body">
                     <dl class="skills">
                         <div><dt>Languages</dt><dd>Python, C, SQL</dd></div>
                         <div><dt>Machine learning</dt><dd>PyTorch, TensorFlow, Keras, scikit-learn, Hugging Face Transformers, OpenCV, NLTK</dd></div>
                         <div><dt>LLMs</dt><dd>SFT, DPO, GRPO, LoRA and QLoRA (PEFT), vLLM, RAG and GraphRAG, LangGraph, Model Context Protocol</dd></div>
+                        <div><dt>Graph learning</dt><dd>Hypergraph neural networks, DHG (DeepHypergraph)</dd></div>
                         <div><dt>Data</dt><dd>Apache Spark, Databricks, Neo4j, relational databases</dd></div>
                         <div><dt>Edge ML</dt><dd>TensorFlow Lite, INT8 quantisation, STM32, Arduino, MicroPython</dd></div>
                         <div><dt>Tools</dt><dd>Git, Streamlit</dd></div>
@@ -231,7 +462,7 @@
 
         <!-- ============ Education ============ -->
         <section class="section" id="education">
-            <div class="container section-grid">
+            <div class="container">
                 <h2 class="section-heading">Education</h2>
                 <div class="section-body">
 
@@ -284,7 +515,7 @@
 
         <!-- ============ Awards & leadership ============ -->
         <section class="section" id="awards">
-            <div class="container section-grid">
+            <div class="container">
                 <h2 class="section-heading">Awards and leadership</h2>
                 <div class="section-body two-col">
                     <div>
@@ -309,15 +540,15 @@
 
         <!-- ============ Contact ============ -->
         <section class="section contact" id="contact">
-            <div class="container section-grid">
+            <div class="container">
                 <h2 class="section-heading">Contact</h2>
                 <div class="section-body">
                     <p class="contact-lead">Email is the quickest way to reach me.</p>
-                    <p class="contact-email"><a href="mailto:maitreyitiwari18@gmail.com">maitreyitiwari18@gmail.com</a></p>
+                    <p class="contact-email"><a class="ulink" href="mailto:maitreyitiwari18@gmail.com">maitreyitiwari18@gmail.com</a></p>
                     <ul class="contact-links">
-                        <li><a href="https://linkedin.com/in/maitreyi-tiwari-574900264" target="_blank" rel="noopener">LinkedIn</a></li>
-                        <li><a href="https://github.com/MaitreyiTiwari" target="_blank" rel="noopener">GitHub</a></li>
-                        <li><a href="assets/cv.pdf" target="_blank" rel="noopener">CV (PDF)</a></li>
+                        <li><a class="ulink" href="https://linkedin.com/in/maitreyi-tiwari-574900264" target="_blank" rel="noopener">LinkedIn</a></li>
+                        <li><a class="ulink" href="https://github.com/MaitreyiTiwari" target="_blank" rel="noopener">GitHub</a></li>
+                        <li><a class="ulink" href="assets/cv.pdf" target="_blank" rel="noopener">CV (PDF)</a></li>
                     </ul>
                 </div>
             </div>
