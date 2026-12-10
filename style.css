@@ -285,23 +285,30 @@ strong { color: var(--fg); font-weight: 600; }
 section[id] { scroll-margin-top: var(--header-h); }
 
 .section-heading {
+    display: block;
+    width: fit-content;
     font-family: var(--font-serif);
     font-size: 1.75rem;
     font-weight: 600;
     line-height: 1.2;
     letter-spacing: -0.01em;
     margin-bottom: 1.75rem;
+    transform-origin: left center;
+    transition: transform 0.3s ease, color 0.3s ease;
+    cursor: default;
 }
 
 .section-body { max-width: 760px; }
 .section-body-wide { max-width: none; }
 
 .subheading {
-    font-size: 1.05rem;
+    font-family: var(--font-serif);
+    font-size: 1.35rem;
     font-weight: 600;
-    margin: 2rem 0 1rem;
+    line-height: 1.25;
+    letter-spacing: -0.005em;
+    margin: 2.5rem 0 1rem;
 }
-.two-col .subheading { margin-top: 0; }
 
 /* ---------- Entries (experience, education) ---------- */
 .entry {
@@ -540,7 +547,8 @@ section[id] { scroll-margin-top: var(--header-h); }
     border-radius: 10px;
 }
 .coursework h3 {
-    font-size: 1.05rem;
+    font-family: var(--font-serif);
+    font-size: 1.2rem;
     font-weight: 600;
     line-height: 1.3;
 }
@@ -552,12 +560,41 @@ section[id] { scroll-margin-top: var(--header-h); }
 .coursework .tags { margin-top: 0.8rem; }
 .coursework .tags li { background: var(--bg); }
 
-/* ---------- Awards ---------- */
-.section-body.two-col {
+/* ---------- Awards and leadership ---------- */
+.award-panels {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 2.5rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 3rem;
+    align-items: start;
+    max-width: none;
 }
+.award-panel-title {
+    font-family: var(--font-serif);
+    font-size: 1.35rem;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.005em;
+    padding-bottom: 0.6rem;
+    margin-bottom: 0.25rem;
+    border-bottom: 2px solid var(--accent);
+}
+.award-list li { padding: 0.95rem 0; }
+.award-list li + li { border-top: 1px solid var(--border); }
+.award-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+}
+.award-head strong { line-height: 1.4; }
+.award-year {
+    flex-shrink: 0;
+    font-size: 0.875rem;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+}
+.award-org { font-size: 0.95rem; color: var(--fg); margin-top: 0.1rem; }
+.award-list p:not(.award-org) { font-size: 0.95rem; margin-top: 0.15rem; }
 
 /* ---------- Contact ---------- */
 .contact-lead { margin-bottom: 1rem; }
@@ -624,6 +661,8 @@ section[id] { scroll-margin-top: var(--header-h); }
 
 /* ---------- Hover effects (only on devices that can hover) ---------- */
 @media (hover: hover) {
+    .section-heading:hover { transform: scale(1.12); color: var(--accent-ink); }
+
     .btn:hover { transform: translateY(-2px); }
     .btn-primary:hover { box-shadow: 0 8px 18px rgba(201, 92, 92, 0.3); }
     .btn-outline:hover { box-shadow: var(--shadow); }
@@ -838,7 +877,7 @@ section[id] { scroll-margin-top: var(--header-h); }
     .skills > div { grid-template-columns: 1fr; gap: 0.2rem; }
 
     .section-heading { font-size: 1.5rem; margin-bottom: 1.25rem; }
-    .section-body.two-col { grid-template-columns: 1fr; gap: 2.5rem; }
+    .award-panels { grid-template-columns: 1fr; gap: 2rem; }
 
     .entry-card { margin: 0 -0.75rem; padding: 1rem 0.75rem; }
 
