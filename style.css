@@ -296,6 +296,19 @@ section[id] { scroll-margin-top: var(--header-h); }
     transform-origin: left center;
     transition: transform 0.3s ease, color 0.3s ease;
     cursor: default;
+    position: relative;
+}
+.section-heading::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -0.3rem;
+    width: 100%;
+    height: 2px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.35s ease;
 }
 
 .section-body { max-width: 760px; }
@@ -531,11 +544,36 @@ section[id] { scroll-margin-top: var(--header-h); }
     display: grid;
     grid-template-columns: 170px minmax(0, 1fr);
     gap: 1.5rem;
-    padding: 0.85rem 0;
-    border-top: 1px solid var(--border);
+    align-items: baseline;
+    position: relative;
+    margin: 0 -0.85rem;
+    padding: 0.8rem 0.85rem;
+    border-radius: 8px;
+    transition: background-color 0.25s ease, box-shadow 0.25s ease;
 }
-.skills > div:first-child { border-top: 0; padding-top: 0; }
-.skills dt { font-weight: 600; color: var(--fg); }
+.skills > div + div::before {
+    /* separator line, inset so it lines up with the text */
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0.85rem;
+    right: 0.85rem;
+    height: 1px;
+    background: var(--border);
+    transition: opacity 0.2s ease;
+}
+.skills dt { font-weight: 600; color: var(--fg); transition: color 0.2s ease; }
+.skills dd { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.skills dd span {
+    padding: 0.2rem 0.65rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--text);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
 
 /* ---------- Education extras ---------- */
 .coursework {
@@ -662,6 +700,7 @@ section[id] { scroll-margin-top: var(--header-h); }
 /* ---------- Hover effects (only on devices that can hover) ---------- */
 @media (hover: hover) {
     .section-heading:hover { transform: scale(1.12); color: var(--accent-ink); }
+    .section-heading:hover::after { transform: scaleX(1); }
 
     .btn:hover { transform: translateY(-2px); }
     .btn-primary:hover { box-shadow: 0 8px 18px rgba(201, 92, 92, 0.3); }
@@ -685,6 +724,21 @@ section[id] { scroll-margin-top: var(--header-h); }
     }
     .mini-card:hover h4,
     .project-card:hover h3 { color: var(--accent-ink); }
+
+    .skills > div:hover {
+        background: var(--surface);
+        box-shadow: inset 3px 0 0 var(--accent);
+    }
+    .skills > div:hover::before,
+    .skills > div:hover + div::before { opacity: 0; }
+    .skills > div:hover dt { color: var(--accent-ink); }
+    .skills > div:hover dd span { background: var(--bg); }
+    .skills dd span:hover {
+        color: var(--accent-ink);
+        border-color: var(--accent);
+        background: var(--accent-soft) !important;
+        transform: translateY(-1px);
+    }
 
     .link-pill:hover {
         color: var(--accent-ink);
@@ -874,7 +928,8 @@ section[id] { scroll-margin-top: var(--header-h); }
     .logo-tile-wide { width: 100px; height: 50px; padding: 7px 10px; }
     .entry-head { flex-direction: column; gap: 0.15rem; }
 
-    .skills > div { grid-template-columns: 1fr; gap: 0.2rem; }
+    .skills > div { grid-template-columns: 1fr; gap: 0.5rem; margin: 0 -0.6rem; padding: 0.8rem 0.6rem; }
+    .skills > div + div::before { left: 0.6rem; right: 0.6rem; }
 
     .section-heading { font-size: 1.5rem; margin-bottom: 1.25rem; }
     .award-panels { grid-template-columns: 1fr; gap: 2rem; }
