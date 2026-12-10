@@ -1,4 +1,27 @@
 // ---------------------------------------------
+// Greeting based on the visitor's local time
+// ---------------------------------------------
+const greetingEl = document.getElementById('greeting');
+if (greetingEl) {
+    const hour = new Date().getHours();
+    let greeting = 'Good night';
+    if (hour >= 5 && hour < 12) greeting = 'Good morning';
+    else if (hour >= 12 && hour < 17) greeting = 'Good afternoon';
+    else if (hour >= 17 && hour < 22) greeting = 'Good evening';
+    greetingEl.textContent = greeting + ", I'm";
+}
+
+// ---------------------------------------------
+// Hide project links that don't have a URL yet
+// ---------------------------------------------
+document.querySelectorAll('.project-links a').forEach(link => {
+    if (!link.getAttribute('href')) link.hidden = true;
+});
+document.querySelectorAll('.project-links').forEach(group => {
+    if (!group.querySelector('a:not([hidden])')) group.hidden = true;
+});
+
+// ---------------------------------------------
 // Theme toggle (light / dark)
 // The initial theme is set by a small script in <head>.
 // ---------------------------------------------
@@ -72,6 +95,29 @@ if ('IntersectionObserver' in window && sections.length) {
 
     sections.forEach(section => observer.observe(section));
 }
+
+// ---------------------------------------------
+// If an image file is missing, hide its box instead of showing a broken image
+// ---------------------------------------------
+function onImageFail(img, handler) {
+    if (img.complete && img.naturalWidth === 0) handler();
+    else img.addEventListener('error', handler);
+}
+
+const heroImg = document.querySelector('.hero-photo img');
+if (heroImg) {
+    onImageFail(heroImg, () => {
+        heroImg.closest('.hero-photo').hidden = true;
+        document.querySelector('.hero-grid').classList.add('no-photo');
+    });
+}
+
+document.querySelectorAll('.logo-tile img').forEach(img => {
+    onImageFail(img, () => {
+        img.closest('.logo-tile').hidden = true;
+        img.closest('.entry').classList.add('no-logo');
+    });
+});
 
 // ---------------------------------------------
 // Footer year
