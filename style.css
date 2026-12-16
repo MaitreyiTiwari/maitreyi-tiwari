@@ -418,6 +418,12 @@ section[id] { scroll-margin-top: var(--header-h); }
     color: var(--fg);
     margin-bottom: 1rem;
 }
+.research-advisor span {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 400;
+    color: var(--muted);
+}
 .research > p:not(.research-status):not(.entry-tools):not(.research-advisor) { margin-bottom: 1rem; }
 
 /* ---------- Projects ---------- */
