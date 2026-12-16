@@ -410,9 +410,15 @@ section[id] { scroll-margin-top: var(--header-h); }
     font-weight: 600;
     line-height: 1.3;
     letter-spacing: -0.005em;
+    margin-bottom: 0.35rem;
+}
+.research-advisor {
+    font-size: 0.975rem;
+    font-weight: 500;
+    color: var(--fg);
     margin-bottom: 1rem;
 }
-.research > p:not(.research-status):not(.entry-tools) { margin-bottom: 1rem; }
+.research > p:not(.research-status):not(.entry-tools):not(.research-advisor) { margin-bottom: 1rem; }
 
 /* ---------- Projects ---------- */
 .project-list { display: grid; gap: 1.5rem; }
@@ -901,6 +907,8 @@ section[id] { scroll-margin-top: var(--header-h); }
     body { font-size: 1rem; }
 
     .hero { padding: 2.5rem 0 3rem; }
+    .hero-actions { gap: 0.5rem; }
+    .hero-actions .btn { padding: 0.6rem 0.9rem; font-size: 0.9rem; }
     .hero-grid { grid-template-columns: 1fr; gap: 2rem; }
     .hero-photo { order: -1; justify-self: start; max-width: 200px; }
     .hero-photo::before { inset: 0.6rem -0.6rem -0.6rem 0.6rem; }
